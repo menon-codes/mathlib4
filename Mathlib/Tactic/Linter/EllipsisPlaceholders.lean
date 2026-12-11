@@ -8,13 +8,13 @@ module
 public meta import Lean.Elab.Command
 public meta import Lean.Elab.Term
 public meta import Lean.Meta.Tactic.TryThis
+public meta import Lean.Parser.Term
 public meta import Mathlib.Lean.ContextInfo
 public meta import Mathlib.Lean.Elab.InfoTree
 public meta import Mathlib.Lean.Linter
 -- Import this linter explicitly to ensure that
 -- this file has a valid copyright header and module docstring.
 public meta import Mathlib.Tactic.Linter.Header  -- shake: keep
-public meta import Lean.Parser.Term
 
 /-!
 # Linter for trailing `_` placeholders in function applications
@@ -34,8 +34,7 @@ The Mathlib CI threshold starts at **5** trailing holes; it is expected to drop 
 the `minTrailingHoles` option. Suggestions of the form `@f ..` may still appear; some are fine and
 some over-fill implicits, so treat them carefully.
 
-This linter does **not** cover awkward 0- or 1-hole applications; that is left to a separate style
-linter.
+Awkward uses of `..` for 0 or 1 holes are reported by `linter.style.ellipsisFewHoles`.
 
 Only anonymous `_` holes count toward the trailing run. Synthetic holes `?_` are ignored for
 counting, and any application whose suffix (after the last concrete argument) contains `?_` is
